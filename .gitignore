@@ -16,3 +16,9 @@ Thumbs.db
 
 # Local Credentials
 password.sql
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
