@@ -8,6 +8,7 @@ class User(db.Model):
     email = db.Column(db.String(225), unique=True, nullable=False)
     password_hash = db.Column(db.String(225), nullable=False)
     created_at = db.Column(db.DateTime(timezone=True), nullable=False,
-                           server_default=db.func.now())    
+                           server_default=db.func.now())   
+    role = db.Column(db.String(20), nullable=False, server_default="customer") 
 
     orders = db.relationship("Order", back_populates="user")
