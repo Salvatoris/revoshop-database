@@ -1,6 +1,7 @@
 from flask import Flask
 from .config import Config
 from .extensions import db, migrate
+from . import models  
 
 def create_app():
     app = Flask(__name__)
@@ -11,5 +12,7 @@ def create_app():
 
     from .routes.product_routes import product_bp
     app.register_blueprint(product_bp)
+
+    
 
     return app
