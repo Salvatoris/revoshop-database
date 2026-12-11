@@ -1,4 +1,4 @@
-INSERT INTO users (name, email, password_hash) VALUES
+INSERT INTO users (username, email, password_hash) VALUES
 ('Budi Santoso', 'budi@123.com', 'hash1'),
 ('Joko Kendil',  'joko@haha.com', 'hash2'),
 ('Bowo Gokil',  'bowo@presiden.com', 'hash3'),
@@ -36,7 +36,7 @@ INSERT INTO orders (user_id, status) VALUES
 INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES
 (1, 1, 1, 150000),
 (1, 6, 2, 280000),
-(2, 3, 1, 1200000),
+(2, 3, 1, 120000),
 (3, 4, 3, 120000),
 (3, 5, 1, 350000),
 (4, 2, 1, 750000),
