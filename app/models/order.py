@@ -33,3 +33,16 @@ class Order(db.Model):
     user = db.relationship("User", back_populates="orders")
     products = db.relationship("Product", secondary=order_items,
                                back_populates="orders")
+
+    def to_dict(self):
+        total = db.session.execute(
+            db.select(db.func.sum(order_items.c.quantity * order_items.c.unit_price ))
+            .where(order_items.c.order_id == self.id ) 
+        ).scalar() or 0
+
+        return {
+            "id": self.id,
+            "customer_name": self.user.username if self.user else None,
+            "total": float(total),
+            "status": self.status,
+        }   

@@ -1,4 +1,5 @@
 from app.extensions import db
+from werkzeug.security import check_password_hash
 
 class User(db.Model):
     __tablename__ = "users"
@@ -12,3 +13,14 @@ class User(db.Model):
     role = db.Column(db.String(20), nullable=False, server_default="customer") 
 
     orders = db.relationship("Order", back_populates="user")
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "username": self.username,
+            "email": self.email,
+            "role": self.role
+        }
+
+    def check_password(self, raw_password):
+        return check_password_hash(self.check_password, raw_password)
