@@ -23,4 +23,4 @@ class User(db.Model):
         }
 
     def check_password(self, raw_password):
-        return check_password_hash(self.check_password, raw_password)
+        return check_password_hash(self.password_hash, raw_password)
