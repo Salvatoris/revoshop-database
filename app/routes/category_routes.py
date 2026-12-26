@@ -18,7 +18,9 @@ def get_category(id):
     category = db.session.get(Category, id)
     if category is None:
         return jsonify({"error": f"Category {id} is Not Found"}), 404
-    return jsonify(category.to_dict()), 200
+    data = category.to_dict()
+    data["products"] = [p.to_dict() for p in category.products]
+    return jsonify(data), 200
 
 @category_bp.route("/categories", methods=["POST"])
 def create_category():
@@ -77,7 +79,7 @@ def delete_category(id):
     try:
         category = db.session.get(Category, id)
         if category is None:
-            return jsonify({f"Category {id} is Not Found"}), 404
+            return jsonify({"error": f"Category {id} is Not Found"}), 404
 
         db.session.delete(category)
         db.session.commit()
